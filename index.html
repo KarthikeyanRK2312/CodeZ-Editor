@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeZ Editor</title>
+    <link rel="icon" href="icon.jpg" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            background-color: #b3ff00;
+            color: #000;
+        }
+
+        #editor {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            margin: 20px 0;
+        }
+
+        textarea {
+            width: 97%;
+            height: 300px;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            border: 2px solid black;
+            border-radius: 10px;
+            resize: none;
+            background-color: #fff;
+            color: #000;
+            font-weight: bold;
+        }
+
+        #output {
+            width: 95%;
+            height: 500px;
+            border: 1px solid black;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+
+        h1 {
+           font-family: sans-serif;
+           font-size: 50px;
+           background-color: #435f00;
+           color: #fff;
+           padding: 20px;
+           width: 92.5%;
+           text-align: center;
+           font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #435f00;
+            color: white;
+            border: 2px solid black;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 10%;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #c1ff31;
+            color: black;
+            border: 2px solid black;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>CodeZ Editor</h1>
+    <div id="editor">
+        <div class="c1">
+      <h2 class="html">HTML</h2>
+        <textarea id="html" placeholder="Write your HTML code here..."></textarea>
+        </div>
+        <div class="c2">
+      <h2 class="css">CSS</h2>
+        <textarea id="css" placeholder="Write your CSS code here..."></textarea>
+        </div>
+        <div class="c3">
+      <h2 class="js">JavaScript</h2>
+        <textarea id="js" placeholder="Write your JavaScript code here..."></textarea>
+        </div>
+        <button onclick="runCode()">Run Code</button>
+    </div>
+    <iframe id="output"></iframe><br>
+
+    <script>
+        function runCode() {
+            const htmlCode = document.getElementById('html').value;
+            const cssCode = document.getElementById('css').value;
+            const jsCode = document.getElementById('js').value;
+            const output = document.getElementById('output');
+            
+            const fullCode = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <style>${cssCode}</style>
+                </head>
+                <body>
+                    ${htmlCode}
+                    <script>${jsCode}<\/script>
+                </body>
+                </html>
+            `;
+            
+            output.srcdoc = fullCode;
+        }
+    </script>
+</body>
+</html>
